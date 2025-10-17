@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDGs 性別平權</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+        }
+
+        header {
+            background-color: #4caf50;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        #score {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 20px;
+        }
+
+        #game-container {
+            width: 100%;
+            height: 80vh;
+            background-image: url('https://example.com/village-background.jpg'); /* 這裡可以換成你的村莊背景圖片 */
+            background-size: cover;
+            position: relative;
+        }
+
+        .house {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-image: url('111.jpg'); /* 這裡可以換成你的茅草屋圖片 */
+            background-size: cover;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+
+        .question {
+            position: absolute;
+            top: 10%;
+            left: 20%;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            width: 60%;
+            display: none;
+        }
+
+        .choices button {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .choices button:hover {
+            background-color: #45a049;
+        }
+
+        #retry, #next-level {
+            display: none;
+            margin: 20px;
+            padding: 10px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #retry:hover, #next-level:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SDGs 性別平權</h1>
+        <span id="score">答對題數: 0</span>
+    </header>
+
+    <div id="game-container">
+        <div class="house" style="top: 20%; left: 10%;" onclick="showQuestion(0)"></div>
+        <div class="house" style="top: 50%; left: 40%;" onclick="showQuestion(1)"></div>
+        <div class="house" style="top: 70%; left: 70%;" onclick="showQuestion(2)"></div>
+        <!-- 這裡可以添加更多茅草屋 -->
+    </div>
+
+    <div class="question" id="question">
+        <p id="question-text"></p>
+        <div class="choices" id="choices"></div>
+        <button onclick="nextQuestion()">下一題</button>
+    </div>
+
+    <button id="retry" onclick="retryGame()">重新挑戰</button>
+    <button id="next-level" onclick="window.location.href='level2.html'">前往下一關</button>
+
+    <script>
+        let score = 0;
+        let currentQuestion = 0;
+        const questions = [
+            {
+                question: "以下哪一項不是性別平權的內容？",
+                choices: ["提高女性教育機會", "限制女性參政權", "改善女性的勞動條件", "增強女性經濟自主"],
+                correct: 1
+            },
+            {
+                question: "哪一項行為是性別歧視？",
+                choices: ["男女同工同酬", "女性在工作場所受到平等對待", "職場上偏愛男性員工", "男女享有平等的學習機會"],
+                correct: 2
+            },
+            {
+                question: "哪一個行為是支持性別平等的？",
+                choices: ["支持女性進入男性主導的領域", "支持男性進入女性主導的領域", "支持男女共同育兒", "以上皆是"],
+                correct: 3
+            },
+            {
+                question: "性別平等對於企業有什麼影響？",
+                choices: ["提升員工的滿意度", "提高企業的創新力", "提升品牌形象", "以上皆是"],
+                correct: 3
+            },
+            {
+                question: "性別平等教育在學校中的作用是？",
+                choices: ["改變學生對性別角色的刻板印象", "提高學生的學術成就", "促進學生對傳統性別角色的支持", "減少學生的合作精神"],
+                correct: 0
+            },
+            // 可以繼續添加題目
+        ];
+
+        function showQuestion(index) {
+            const questionData = questions[index];
+            document.getElementById('question').style.display = 'block';
+            document.getElementById('question-text').innerText = questionData.question;
+            const choicesHtml = questionData.choices.map((choice, i) => 
+                `<button onclick="checkAnswer(${i}, ${questionData.correct})">${choice}</button>`
+            ).join('');
+            document.getElementById('choices').innerHTML = choicesHtml;
+        }
+
+        function checkAnswer(selected, correct) {
+            if (selected === correct) {
+                score++;
+                document.getElementById('score').innerText = `答對題數: ${score}`;
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion === questions.length) {
+                if (score >= 8) {
+                    document.getElementById('next-level').style.display = 'block';
+                } else {
+                    document.getElementById('retry').style.display = 'block';
+                }
+            } else {
+                showQuestion(currentQuestion);
+            }
+        }
+
+        function retryGame() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>
